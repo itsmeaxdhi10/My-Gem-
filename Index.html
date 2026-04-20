@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ULTRA MOVIE LOVE 💎💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+/* ================= GLOBAL ================= */
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+overflow:hidden;
+font-family:Arial;
+background:black;
+color:white;
+}
+
+/* ================= PARALLAX LAYERS ================= */
+.layer{
+position:fixed;
+inset:0;
+pointer-events:none;
+}
+
+.l1{background:radial-gradient(circle,#1a0f0a,#000);z-index:0;}
+.l2{background:radial-gradient(circle at top,#ffccaa22,transparent);z-index:1;filter:blur(40px);}
+.l3{z-index:2;}
+
+/* ================= HEART PARTICLES ================= */
+.heart{
+position:absolute;
+color:pink;
+animation:float 6s linear forwards;
+opacity:.8;
+}
+@keyframes float{
+from{transform:translateY(0);}
+to{transform:translateY(-100vh) scale(2);opacity:0;}
+}
+
+/* ================= SCROLL STORY ================= */
+.story{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+transition:1s ease;
+opacity:0;
+transform:scale(1.1);
+}
+.active{
+opacity:1;
+transform:scale(1);
+}
+
+/* ================= GLASS CARD ================= */
+.card{
+background:rgba(255,255,255,.06);
+backdrop-filter:blur(20px);
+padding:30px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 0 40px rgba(255,200,150,.2);
+}
+
+/* ================= BUTTON ================= */
+button{
+margin-top:15px;
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:linear-gradient(90deg,#ffe7a1,#ffcc63);
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+button:hover{transform:scale(1.1);}
+
+/* ================= TYPE ================= */
+.type{
+white-space:pre-line;
+width:320px;
+line-height:1.6;
+}
+
+/* ================= TEDDY WALK ================= */
+.road{
+position:absolute;
+bottom:120px;
+width:80%;
+height:3px;
+background:gold;
+box-shadow:0 0 20px gold;
+}
+
+.teddy{
+width:90px;
+position:absolute;
+bottom:140px;
+animation:walk 5s infinite alternate ease-in-out;
+}
+@keyframes walk{
+from{transform:translateX(-60px);}
+to{transform:translateX(60px);}
+}
+
+/* ================= FADE CAMERA ================= */
+.fade{
+animation:fade 1.5s ease;
+}
+@keyframes fade{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PARALLAX -->
+<div class="layer l1"></div>
+<div class="layer l2"></div>
+<div class="layer l3" id="particles"></div>
+
+<!-- STORY 1 -->
+<div class="story active" id="s1">
+<div class="card">
+<h1>Will you choose me? 💖</h1>
+<button onclick="next()">Yes 👑</button>
+</div>
+</div>
+
+<!-- STORY 2 -->
+<div class="story" id="s2">
+<div class="card">
+<h1>You entered my world ✨</h1>
+<div class="type" id="t1"></div>
+<button onclick="next()">Next</button>
+</div>
+</div>
+
+<!-- STORY 3 -->
+<div class="story" id="s3">
+<div class="card">
+<h1>Be Mine Forever 💍</h1>
+<div class="type" id="t2"></div>
+<button onclick="next()">Continue</button>
+</div>
+</div>
+
+<!-- STORY 4 OPTIONS -->
+<div class="story" id="s4">
+<div class="card">
+
+<h2>Select Options 💖</h2>
+
+<button onclick="showMsg(1)">🎀 Option 1</button>
+<div id="m1" style="display:none">Where loyalty lives, love walks behind 💎</div>
+
+<button onclick="showMsg(2)">🎀 Option 2</button>
+<div id="m2" style="display:none">Loyalty keeps you in world. Love keeps you in my heart 💖</div>
+
+<button onclick="showMsg(3)">🎀 Option 3</button>
+<div id="m3" style="display:none">Ponaaah... You're always mine 😏💎</div>
+
+<br>
+<button onclick="next()">See More</button>
+
+</div>
+</div>
+
+<!-- STORY 5 TIMER -->
+<div class="story" id="s5">
+
+<div class="card">
+
+<h1>Our Time 💖</h1>
+
+<div id="timer"></div>
+
+<div style="margin-top:10px;font-weight:bold;">
+Mwhh Cutiee Touch Here 💎💖
+</div>
+
+<button onclick="next()">Final Scene</button>
+
+</div>
+</div>
+
+<!-- STORY 6 FINAL -->
+<div class="story" id="s6">
+
+<div class="road"></div>
+<img src="https://i.imgur.com/6RL0ZQH.png" class="teddy" style="left:30%">
+<img src="https://i.imgur.com/6RL0ZQH.png" class="teddy" style="left:60%">
+
+<h2 class="fade" style="position:absolute;top:20%">Love never ends 💖</h2>
+
+</div>
+
+<script>
+
+/* STORY SYSTEM */
+let i=1;
+
+function next(){
+document.getElementById("s"+i).classList.remove("active");
+i++;
+document.getElementById("s"+i).classList.add("active");
+type();
+}
+
+/* TYPE EFFECT */
+let text1="You became my peace 💖\nMy universe ✨";
+let text2="Every heartbeat says your name 💎";
+
+function type(){
+let el1=document.getElementById("t1");
+let el2=document.getElementById("t2");
+
+if(i==2){
+let j=0;
+let t=setInterval(()=>{
+el1.innerHTML+=text1[j++];
+if(j>=text1.length)clearInterval(t);
+},40);
+}
+
+if(i==3){
+let k=0;
+let t=setInterval(()=>{
+el2.innerHTML+=text2[k++];
+if(k>=text2.length)clearInterval(t);
+},40);
+}
+}
+
+/* OPTIONS */
+function showMsg(n){
+document.getElementById("m"+n).style.display="block";
+}
+
+/* TIMER */
+setInterval(()=>{
+let start=new Date("2025-12-29T17:00:00");
+let now=new Date();
+let diff=now-start;
+
+let d=Math.floor(diff/86400000);
+let h=Math.floor(diff/3600000)%24;
+let m=Math.floor(diff/60000)%60;
+let s=Math.floor(diff/1000)%60;
+
+document.getElementById("timer").innerHTML=
+`${d}d ${h}h ${m}m ${s}s`;
+},1000);
+
+/* HEART PARTICLES */
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💖";
+h.style.left=Math.random()*100+"vw";
+document.getElementById("particles").appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},200);
+
+</script>
+
+</body>
+  </html>
